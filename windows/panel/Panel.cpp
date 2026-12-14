@@ -100,6 +100,7 @@ void openTroubleshootingDocs() {
     else if (model.language == "fr") path = L"/fr/docs#troubleshooting";
     else if (model.language == "es") path = L"/es/docs#troubleshooting";
     else if (model.language == "pt") path = L"/pt/docs#troubleshooting";
+    // "tr" has no localized docs page yet; it falls back to the English docs.
     std::wstring url = std::wstring(L"https://tailremote.com") + path;
     openUrl(url);
 }

@@ -189,7 +189,7 @@ enum UITestHarness {
         let model = ctrl.model
         let peers = makePeers()
         let ifaces = makeIfaces()
-        let langs = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt"]
+        let langs = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt", "tr"]
         var state = seed
         var isOpen = win.isVisible
         var popoverOpen = false

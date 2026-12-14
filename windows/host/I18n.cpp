@@ -7,9 +7,9 @@
 namespace tv::i18n {
 namespace {
 
-constexpr int kLangCount = 9;
+constexpr int kLangCount = 10;
 constexpr std::array<const char*, kLangCount> kLangCodes = {
-    "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt"
+    "en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt", "tr"
 };
 
 int langIndex(std::string_view code) {
@@ -835,12 +835,100 @@ constexpr Table kPt = {
     "há {n} d"
 };
 
+constexpr Table kTr = {
+    "TailRemote",
+    "TailRemote’u aç",
+    "Güncellemeleri denetle…",
+    "Çık",
+    "Başlatılıyor…",
+    "Çevrimdışı",
+    "Ekran yok",
+    "Hazır",
+    "{n} bağlı",
+    "Bu bilgisayarı paylaş",
+    "Bu bilgisayar",
+    "Windows ana bilgisayarı başlatılıyor…",
+    "Windows ana bilgisayarı bekleniyor…",
+    "Telefonunuzla tarayın veya bağlantıyı kopyalayın",
+    "Tailscale’e bağlanılıyor…",
+    "Bu bilgisayarı paylaşmak için bir ekran bağlayın veya etkinleştirin.",
+    "Bağlantıyı kopyala",
+    "Kopyalandı",
+    "Doğrudan Ağ",
+    "Wi-Fi, EasyTier, NetBird veya WireGuard’a da izin ver",
+    "Tüm arayüzler etkin · paylaşmak için bir adres seçin",
+    "Bağlantı noktasını değiştirmek için tıklayın",
+    "Doğrudan Ağ bağlantı noktası",
+    "1024–65535 (7443 ve 17581 hariç)",
+    "Uygula",
+    "Paylaşım bağlantısını ve erişim kodunu sıfırla",
+    "Bağlantı noktası 1024 ile 65535 arasında olmalı (7443 ve 17581 hariç).",
+    "Cihazlarım",
+    "Cihazlar aranıyor…",
+    "Henüz başka cihaz yok. Başka bir bilgisayarda TailRemote’u açın.",
+    "Çevrimiçi",
+    "Son görülme: çevrimiçi",
+    "Bağlan",
+    "Bağlandı",
+    "Göster",
+    "{name} cihazına bağlan, çevrimiçi",
+    "{name} cihazına bağlan, son görülme çevrimiçi",
+    "Uzaktan kilit açma",
+    "Windows kilit ekranının ve UAC onaylarının uzaktan görüntülenip açılmasına izin ver",
+    "Oturum açılışında başlat",
+    "Sistemi izle",
+    "Güncellemeleri denetle…",
+    "Güncelleme var",
+    "Güncelsiniz",
+    "TailRemote {version} şu anda en yeni sürüm.",
+    "Güncelleme indiriliyor…",
+    "Güncelleme doğrulanıyor…",
+    "Güncelleme kuruluyor…",
+    "Sanal ekran ekle",
+    "Sanal ekranı kaldır",
+    "Sanal ekranı kur",
+    "Uzak cihazınıza uygun bir ekran oluşturmak için ücretsiz sanal ekran bileşenini kurun.",
+    "Kur",
+    "İptal",
+    "Sanal ekran sürücüsü indiriliyor…",
+    "SHA-256 ve imza doğrulanıyor…",
+    "Sürücü kuruluyor (UAC onayını verin)…",
+    "Windows için hızlı ve gizli uzak masaüstü",
+    "Uzaktan kilit açma ve UAC kontrolüne izin ver (Önerilir)",
+    "Masaüstü kısayolu oluştur",
+    "Değiştir…",
+    "Gizlilik ve Koşullar",
+    "Kur",
+    "TailRemote kuruluyor…",
+    "TailRemote kuruldu",
+    "TailRemote’u aç",
+    "TailRemote’u kaldır",
+    "TailRemote’u, arka plan hizmetini ve güvenlik duvarı kuralını bu bilgisayardan kaldırır.",
+    "Kaldır",
+    "TailRemote kaldırılıyor…",
+    "TailRemote kaldırıldı.",
+    "Kapat",
+    "Tailscale yönetim panelinde HTTPS sertifikalarını etkinleştirin",
+    "Paneli aç",
+    "Yapay zekâ için kopyala",
+    "Kopyalandı · Yapay zekâya yapıştırın",
+    "Çevrimdışı",
+    "Uyandır",
+    "Uyandırma paketi {host} üzerinden gönderildi",
+    "Yerel ağ aktarıcısı yok",
+    "Uyandırılamadı",
+    "az önce",
+    "{n} dk önce",
+    "{n} sa önce",
+    "{n} gün önce"
+};
+
 static_assert(kEn[static_cast<size_t>(Key::Count) - 1] != nullptr, "kEn must cover all keys");
 static_assert(kZhHans[static_cast<size_t>(Key::DirectStatusNoInterface)] == nullptr,
               "Non-English tables omit English-only technical errors and fall back to kEn");
 
 constexpr std::array<const Table*, kLangCount> kTables = {
-    &kEn, &kZhHans, &kZhHant, &kJa, &kKo, &kDe, &kFr, &kEs, &kPt
+    &kEn, &kZhHans, &kZhHant, &kJa, &kKo, &kDe, &kFr, &kEs, &kPt, &kTr
 };
 
 } // namespace
@@ -857,6 +945,7 @@ const std::vector<LanguageOption>& allOptions() {
         {"fr",      L"Français"},
         {"es",      L"Español"},
         {"pt",      L"Português"},
+        {"tr",      L"Türkçe"},
     };
     return opts;
 }
@@ -884,6 +973,7 @@ std::string normalizePreference(std::string_view pref) {
     if (lower.starts_with("fr")) return "fr";
     if (lower.starts_with("es")) return "es";
     if (lower.starts_with("pt")) return "pt";
+    if (lower.starts_with("tr")) return "tr";
     if (lower.starts_with("en")) return "en";
     return "system";
 }
@@ -904,6 +994,7 @@ std::string detectSystemLanguage() {
         if (tag.starts_with("fr")) return "fr";
         if (tag.starts_with("es")) return "es";
         if (tag.starts_with("pt")) return "pt";
+        if (tag.starts_with("tr")) return "tr";
         if (tag.starts_with("en")) return "en";
     }
     if (GetUserDefaultLocaleName(buf, LOCALE_NAME_MAX_LENGTH) > 0) {
@@ -918,6 +1009,7 @@ std::string detectSystemLanguage() {
         if (tag.starts_with("fr")) return "fr";
         if (tag.starts_with("es")) return "es";
         if (tag.starts_with("pt")) return "pt";
+        if (tag.starts_with("tr")) return "tr";
     }
     return "en";
 }

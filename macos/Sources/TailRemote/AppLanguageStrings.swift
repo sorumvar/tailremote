@@ -727,5 +727,74 @@ extension AppLanguage {
         há {n} h
         há {n} d
         """),
+        ("tr", """
+        TailRemote · Yerel
+        TailRemote · {count} bağlı
+        Masaüstleri aranıyor…
+        Çevrimiçi başka TailRemote masaüstü yok
+        {name} · Bu Mac’i kontrol ediyor
+        {name} · Kullanılamıyor
+        TailRemote’u aç…
+        Tailscale’e bağlan
+        Güncellemeleri denetle…
+        Güncelleme var (v{version})…
+        TailRemote’tan çık
+        {count} bağlı
+        Hazır
+        Kurulum gerekli
+        Çevrimdışı
+        macOS izinleri gerekli
+        Ekran Kaydı
+        Bu Mac’in ekranını görüntüle
+        Erişilebilirlik
+        Fare ve klavyeyi kontrol et
+        İzin ver
+        İzin verildi
+        Bu Mac’i paylaş
+        Telefonunuzla tarayın veya bağlantıyı kopyalayın
+        Tailscale’e bağlanılıyor…
+        Kopyalandı
+        Bağlantıyı kopyala
+        Tailscale yönetim panelinde HTTPS sertifikalarını etkinleştirin
+        Paneli aç
+        Doğrudan Ağ
+        Tüm arayüzler etkin · paylaşmak için bir adres seçin
+        Wi-Fi, EasyTier, NetBird veya WireGuard’a da izin ver
+        Erişim kodunu sıfırla ve açık tarayıcıların oturumunu kapat
+        Bağlantı noktasını değiştirmek için tıklayın
+        Doğrudan Ağ bağlantı noktası
+        Uygula
+        1024-65535 (7443 ve 17581 hariç)
+        1024 ile 65535 arasında bir bağlantı noktası girin (7443 ve 17581 olamaz).
+        Cihazlarım
+        Diğer Mac’leriniz aranıyor…
+        Henüz başka cihaz yok
+        Tek tıkla bağlanmak için başka bir Mac’te TailRemote’u açın veya yukarıdaki QR kodunu telefonunuzla tarayın.
+        Bu Mac’i kontrol ediyor
+        Çevrimiçi
+        Çevrimdışı
+        Bağlan
+        Bağlandı
+        Göster
+        Uzaktan kilit açma
+        macOS kilit ekranında parolanızı uzaktan yazmanıza izin verir
+        Oturum açılışında başlat
+        v{version} indiriliyor… %{pct}
+        Güncelleme doğrulanıyor…
+        Kuruluyor ve yeniden başlatılıyor…
+        Güncelsiniz
+        TailRemote {version} şu anda mevcut en yeni sürüm.
+        Tamam
+        Yapay zekâ için kopyala
+        Kopyalandı · Yapay zekâya yapıştırın
+        Uyandır
+        Uyandırma paketi {host} üzerinden gönderildi
+        Yerel ağ aktarıcısı yok
+        Uyandırılamadı
+        az önce
+        {n} dk önce
+        {n} sa önce
+        {n} gün önce
+        """),
     ]
 }

@@ -19,7 +19,8 @@
 <a href="README.de.md">Deutsch</a> ·
 <a href="README.fr.md">Français</a> ·
 <b>Español</b> ·
-<a href="README.pt.md">Português</a>
+<a href="README.pt.md">Português</a> ·
+<a href="README.tr.md">Türkçe</a>
 </sub>
 
 <br /><br />
